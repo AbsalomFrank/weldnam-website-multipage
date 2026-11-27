@@ -300,7 +300,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "Association for Welding and Allied Processes of Namibia",
     "WeldNAM"
   ];
-  var PERIOD = 8000; // 15 seconds each
+  var PERIOD = 5000; // 5 seconds each
 
   // Remember when the visit started, so the loop carries on from page to page
   var start = Date.now();
