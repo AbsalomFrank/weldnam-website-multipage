@@ -98,6 +98,16 @@ section { padding: 80px 0; background: #fff; }
   .brand-title.bounce { animation: none; }
 }
 
+/* Pin the whole header (contact strip + logo bar) so it stays while scrolling */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;            /* stays above the page content */
+}
+.head-meta {
+  background: var(--navy-900);   /* solid colour so content never shows through */
+}
+
 
 /* Buttons */
 .btn { display: inline-block; padding: 12px 22px; border-radius: 0; font-weight: 600; border: 2px solid transparent; cursor: pointer; font-size: 1rem; }
