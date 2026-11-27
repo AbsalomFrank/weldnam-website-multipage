@@ -289,3 +289,28 @@ document.addEventListener("DOMContentLoaded", function () {
     top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 });
+
+// Header title: alternate between the long name and "WeldNAM" every 30 seconds
+document.addEventListener("DOMContentLoaded", function () {
+  var title = document.getElementById("brand-title");
+  if (!title) return;
+
+  var names = [
+    "Association for Welding and Allied Processes of Namibia (WeldNAM)",
+    "WeldNAM"
+  ];
+  var current = 0;
+
+  function show(index) {
+    title.textContent = names[index];
+    title.classList.remove("bounce");
+    void title.offsetWidth;            // restarts the animation
+    title.classList.add("bounce");
+  }
+
+  show(0);                             // long name drops and bounces right away
+  setInterval(function () {
+    current = (current + 1) % names.length;
+    show(current);                     // at 30s "WeldNAM", at 60s the long name again, and so on
+  }, 30000);                           // 30000 = 30 seconds
+});
