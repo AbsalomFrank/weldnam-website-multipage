@@ -98,24 +98,20 @@ section { padding: 80px 0; background: #fff; }
   .brand-title.bounce { animation: none; }
 }
 
-/* Pin the whole header (contact strip + logo bar) so it stays while scrolling */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;            /* stays above the page content */
-}
-.head-meta {
-  background: var(--navy-900);   /* solid colour so content never shows through */
-}
 
-/* Pinned header: stays at the top while scrolling */
-.pinned-header {
+
+/* Only the small top bar is pinned */
+.pinned-strip {
   position: fixed !important;
   top: 0 !important;
   left: 0;
   right: 0;
   z-index: 1000;
-  background: var(--navy);
+  background: var(--navy-900);   /* solid colour, so content never shows through */
+}
+/* the main header (logo bar) is not pinned: it scrolls away with the page */
+.site-header {
+  position: static !important;
 }
 .head-meta { background: var(--navy-900); }
 
