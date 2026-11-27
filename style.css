@@ -111,13 +111,18 @@ section { padding: 80px 0; background: #fff; }
 }
 .head-meta { background: var(--navy-900); }
 
-/* white letters on the navy header */
+/* White letters on the pinned header */
 .pinned-header .brand-title,
 .pinned-header .brand small,
 .pinned-header .head-meta-inner p,
-.pinned-header .head-meta-inner a,
-.pinned-header .menu a:not(.active) {
+.pinned-header .head-meta-inner a {
   color: #fff !important;
+}
+
+/* Menu links: black */
+.pinned-header .menu a {
+  color: #000 !important;
+}
 }
 
 /* Buttons */
