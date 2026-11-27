@@ -323,3 +323,35 @@ document.addEventListener("DOMContentLoaded", function () {
   update();                          // show the right name straight away
   setInterval(update, 500);          // switches exactly on each 30-second mark
 });
+
+// Pin the top contact strip + main header so they stay visible while scrolling
+document.addEventListener("DOMContentLoaded", function () {
+  var meta = document.querySelector(".head-meta-inner");
+  var main = document.querySelector(".head-main");
+  if (!meta || !main) return;
+
+  // 1. find the element that contains BOTH bars
+  var bar = meta;
+  while (bar && !bar.contains(main)) bar = bar.parentElement;
+  if (!bar) return;
+
+  // 2. if both bars sit directly in <body>, wrap them in one container
+  if (bar === document.body) {
+    var a = meta; while (a.parentElement !== bar) a = a.parentElement;
+    var b = main; while (b.parentElement !== bar) b = b.parentElement;
+    var wrap = document.createElement("div");
+    bar.insertBefore(wrap, a);
+    var nodes = [];
+    for (var n = a; n; n = n.nextElementSibling) { nodes.push(n); if (n === b) break; }
+    nodes.forEach(function (node) { wrap.appendChild(node); });
+    bar = wrap;
+  }
+
+  // 3. pin it, and push the page down so nothing hides underneath
+  bar.classList.add("pinned-header");
+  function space() { document.body.style.paddingTop = bar.offsetHeight + "px"; }
+  space();
+  window.addEventListener("load", space);
+  window.addEventListener("resize", space);
+  if (window.ResizeObserver) new ResizeObserver(space).observe(bar);
+});
