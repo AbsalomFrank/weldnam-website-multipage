@@ -100,18 +100,14 @@ section { padding: 80px 0; background: #fff; }
 
 
 
-/* Only the small top bar is pinned */
-.pinned-strip {
+/* Pinned header: stays at the top while scrolling */
+.pinned-header {
   position: fixed !important;
   top: 0 !important;
   left: 0;
   right: 0;
   z-index: 1000;
-  background: var(--navy-900);   /* solid colour, so content never shows through */
-}
-/* the main header (logo bar) is not pinned: it scrolls away with the page */
-.site-header {
-  position: static !important;
+  background: var(--navy);
 }
 .head-meta { background: var(--navy-900); }
 
