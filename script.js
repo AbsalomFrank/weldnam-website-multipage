@@ -290,27 +290,36 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-// Header title: alternate between the long name and "WeldNAM" every 30 seconds
+// Header title: "Association for Welding and Allied Processes of Namibia" shows for 30 seconds,
+// then "WeldNAM" shows for 30 seconds, then it repeats. Each one drops in and bounces 3 times.
 document.addEventListener("DOMContentLoaded", function () {
   var title = document.getElementById("brand-title");
   if (!title) return;
 
   var names = [
-    "Association for Welding and Allied Processes of Namibia (WeldNAM)",
+    "Association for Welding and Allied Processes of Namibia",
     "WeldNAM"
   ];
-  var current = 0;
+  var PERIOD = 30000; // 30 seconds each
 
-  function show(index) {
+  // Remember when the visit started, so the loop carries on from page to page
+  var start = Date.now();
+  try {
+    var saved = Number(sessionStorage.getItem("brandStart"));
+    if (saved) { start = saved; } else { sessionStorage.setItem("brandStart", String(start)); }
+  } catch (e) { /* storage blocked: the loop simply restarts on each page */ }
+
+  var shown = -1;
+  function update() {
+    var index = Math.floor((Date.now() - start) / PERIOD) % names.length;
+    if (index === shown) return;
+    shown = index;
     title.textContent = names[index];
     title.classList.remove("bounce");
-    void title.offsetWidth;            // restarts the animation
+    void title.offsetWidth;          // restarts the drop-and-bounce animation
     title.classList.add("bounce");
   }
 
-  show(0);                             // long name drops and bounces right away
-  setInterval(function () {
-    current = (current + 1) % names.length;
-    show(current);                     // at 30s "WeldNAM", at 60s the long name again, and so on
-  }, 30000);                           // 30000 = 30 seconds
+  update();                          // show the right name straight away
+  setInterval(update, 500);          // switches exactly on each 30-second mark
 });
