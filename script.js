@@ -324,34 +324,24 @@ document.addEventListener("DOMContentLoaded", function () {
   setInterval(update, 500);          // switches exactly on each 30-second mark
 });
 
-// Pin the top contact strip + main header so they stay visible while scrolling
+// Pin ONLY the small top bar (contact strip). The main header scrolls away as normal.
 document.addEventListener("DOMContentLoaded", function () {
-  var meta = document.querySelector(".head-meta-inner");
-  var main = document.querySelector(".head-main");
-  if (!meta || !main) return;
+  var inner = document.querySelector(".head-meta-inner");
+  if (!inner) return;
 
-  // 1. find the element that contains BOTH bars
-  var bar = meta;
-  while (bar && !bar.contains(main)) bar = bar.parentElement;
-  if (!bar) return;
-
-  // 2. if both bars sit directly in <body>, wrap them in one container
-  if (bar === document.body) {
-    var a = meta; while (a.parentElement !== bar) a = a.parentElement;
-    var b = main; while (b.parentElement !== bar) b = b.parentElement;
-    var wrap = document.createElement("div");
-    bar.insertBefore(wrap, a);
-    var nodes = [];
-    for (var n = a; n; n = n.nextElementSibling) { nodes.push(n); if (n === b) break; }
-    nodes.forEach(function (node) { wrap.appendChild(node); });
-    bar = wrap;
+  // the strip = the bar's own wrapper (create one if the bar has none)
+  var strip = inner.parentElement;
+  if (strip === document.body || strip.querySelector(".head-main")) {
+    strip = document.createElement("div");
+    inner.parentNode.insertBefore(strip, inner);
+    strip.appendChild(inner);
   }
+  strip.classList.add("pinned-strip");
 
-  // 3. pin it, and push the page down so nothing hides underneath
-  bar.classList.add("pinned-header");
-  function space() { document.body.style.paddingTop = bar.offsetHeight + "px"; }
+  // push the page down by the strip's height so nothing hides underneath it
+  function space() { document.body.style.paddingTop = strip.offsetHeight + "px"; }
   space();
   window.addEventListener("load", space);
   window.addEventListener("resize", space);
-  if (window.ResizeObserver) new ResizeObserver(space).observe(bar);
+  if (window.ResizeObserver) new ResizeObserver(space).observe(strip);
 });
