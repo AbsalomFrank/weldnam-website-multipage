@@ -565,3 +565,109 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--arc); outline-o
   .member-copy,
   .member-progress span { animation: none; transition: none; }
 }
+
+
+/* =====================================================================
+   Board of Directors page – layout: title band + portrait cards
+   Only affects board.html. Does not change the rest of the site.
+   ===================================================================== */
+.board-page {
+  --board-band: #a69f8f;      /* title band */
+  --board-bg: #e0ddd6;        /* page background */
+  --board-card: #1f1f1f;      /* dark caption bar */
+  --board-name: #ffffff;
+  --board-role: #d2d0cb;
+}
+
+/* ---- Title band with a soft pattern ---- */
+.board-hero {
+  background-color: var(--board-band);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='10'%3E%3Crect x='6' y='6' width='48' height='48' rx='14'/%3E%3Crect x='66' y='66' width='48' height='48' rx='14'/%3E%3C/g%3E%3Cg fill='none' stroke='%23000000' stroke-opacity='.06' stroke-width='10'%3E%3Crect x='66' y='6' width='48' height='48' rx='14'/%3E%3Crect x='6' y='66' width='48' height='48' rx='14'/%3E%3C/g%3E%3C/svg%3E");
+  text-align: center;
+  padding: 96px 20px 88px;
+}
+.board-hero h1 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  letter-spacing: -.5px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  line-height: 1.1;
+}
+
+/* ---- Cards ---- */
+.board-section {
+  background: var(--board-bg);
+  padding: 86px 0 110px;
+}
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+.board-card {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--board-card);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .12);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.board-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .22);
+}
+
+/* portrait area: soft grey studio backdrop, with a silhouette until a photo is added */
+.board-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125'%3E%3Cg fill='%23ffffff' fill-opacity='.22'%3E%3Ccircle cx='50' cy='46' r='17'/%3E%3Cpath d='M14 125c0-27 15-42 36-42s36 15 36 42z'/%3E%3C/g%3E%3C/svg%3E") center bottom / 78% no-repeat,
+    linear-gradient(180deg, #84838e 0%, #6f6e79 55%, #3a3a42 100%);
+}
+.board-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.board-caption {
+  background: var(--board-card);
+  text-align: center;
+  padding: 16px 14px 18px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.board-caption h3 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -.2px;
+  text-transform: uppercase;
+  color: var(--board-name);
+  line-height: 1.25;
+}
+.board-caption p {
+  font-size: .92rem;
+  color: var(--board-role);
+  line-height: 1.35;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1000px) {
+  .board-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+}
+@media (max-width: 560px) {
+  .board-hero { padding: 70px 20px 62px; }
+  .board-section { padding: 56px 0 72px; }
+  .board-grid { grid-template-columns: 1fr; max-width: 380px; }
+}
