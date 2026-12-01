@@ -671,3 +671,81 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--arc); outline-o
   .board-section { padding: 56px 0 72px; }
   .board-grid { grid-template-columns: 1fr; max-width: 380px; }
 }
+
+/* Dropdown under "About" */
+.menu li { position: relative; }
+
+.has-dropdown > a .caret {
+  display: inline-block;
+  font-size: .7em;
+  margin-left: 3px;
+  transition: transform .2s;
+}
+.has-dropdown:hover > a .caret,
+.has-dropdown:focus-within > a .caret,
+.has-dropdown.open > a .caret { transform: rotate(180deg); }
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 230px;
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  background: #fff;
+  border-top: 3px solid var(--ember);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+  z-index: 1100;
+}
+.dropdown::before {            /* invisible bridge so the menu doesn't close when the mouse moves down */
+  content: "";
+  position: absolute;
+  top: -14px; left: 0; right: 0;
+  height: 14px;
+}
+.has-dropdown:hover > .dropdown,
+.has-dropdown:focus-within > .dropdown,
+.has-dropdown.open > .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.dropdown li { display: block; }
+.dropdown a {
+  display: block;
+  padding: 12px 20px;
+  color: #000 !important;
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.dropdown a:hover {
+  background: var(--light) !important;
+  color: var(--ember-dark) !important;
+  text-decoration: none;
+}
+
+/* Phones: the dropdown opens inside the menu when you tap "About" */
+@media (max-width: 760px) {
+  .dropdown {
+    position: static;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border-top: 0;
+    padding: 0 0 0 16px;
+    background: transparent;
+  }
+  .has-dropdown.open > .dropdown { display: block; }
+  .dropdown::before { display: none; }
+}
