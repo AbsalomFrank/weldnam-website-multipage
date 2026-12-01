@@ -355,3 +355,15 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("resize", space);
   if (window.ResizeObserver) new ResizeObserver(space).observe(bar);
 });
+
+// Phones: tap "About" to open or close its dropdown
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".has-dropdown > a").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        e.preventDefault();
+        link.parentElement.classList.toggle("open");
+      }
+    });
+  });
+});
